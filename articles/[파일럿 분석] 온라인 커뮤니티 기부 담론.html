@@ -176,10 +176,38 @@ details .dbody{padding:0 16px 16px}
   #prog{transition:none}
 }
 footer{padding:34px 0 70px;border-top:1px solid var(--line)}
+
+/* 표 안 미니 막대 */
+.mb{display:flex;align-items:center;gap:9px;min-width:132px}
+.mb .t{position:relative;flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.mb .f{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .9s var(--ease)}
+.reveal.in .mb .f{width:var(--w)}
+.mb .v{font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.mb.hi .f{background:var(--s2)}
+
+/* 도넛 */
+.donut{display:flex;align-items:center;gap:24px;margin:22px 0 6px;flex-wrap:wrap}
+.donut svg{flex:0 0 auto;transform:rotate(-90deg)}
+.donut .ring{fill:none;stroke:var(--line);stroke-width:17}
+.donut .arc{fill:none;stroke:var(--s2);stroke-width:17;stroke-linecap:round;
+  stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.1s var(--ease)}
+.reveal.in .donut .arc{stroke-dashoffset:var(--off)}
+.donut .lg{font-size:13px;line-height:1.8;font-weight:700}
+.donut .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.donut .lg .big{display:block;font-size:clamp(30px,5vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:8px}
+
+/* 흐름 인포그래픽 */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:22px 0 6px}
+@media (max-width:700px){.flow{grid-template-columns:1fr;gap:6px}}
+.flow .fb{background:var(--bg);border-radius:16px;padding:16px 14px;text-align:center}
+.flow .fb.hi{background:var(--s2);color:#fff}
+.flow .fb .n{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.035em;line-height:1.1}
+.flow .fb .l{font-size:12px;font-weight:700;margin-top:6px;line-height:1.45;opacity:.85}
+.flow .ar{display:grid;place-items:center;font-size:17px;font-weight:900;color:var(--sub)}
+@media (max-width:700px){.flow .ar{transform:rotate(90deg);padding:2px 0}}
 </style>
 </head>
-<body>
-<div id="prog"></div>
+<body><div id="prog"></div>
 <button id="themebtn" type="button">다크 모드</button>
 
 <!-- 표지 -->
@@ -204,8 +232,29 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li>모금 타깃 설정을 위한 조각 연구로, 온라인 커뮤니티 기부 관련 게시글 12건과 댓글 2,211건을 분석함</li>
-        <li>기부에 닿기까지 <b>네 개 구간에서 멈춤이 발생</b>하는 것으로 나타남</li>
+        <li>모금 타깃 세분화를 위한 조각 연구로, <b>3040 여성이 주로 이용하는 온라인 커뮤니티</b>의 <b>기부 관련 게시글 10건과 댓글 1,072건</b>을 분석함.</li>
+      </ul>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>게시글 제목</th><th>성격 유형</th><th class="r">총 댓글 수</th></tr></thead>
+          <tbody>
+            <tr><td>ㅇㅈㅅ 너네 혹시 기부하고있어?</td><td>기부처 질문</td><td class="r">36</td></tr>
+            <tr><td>ㅇㄷㄷ 기부나 후원 하는 덬들 어디에 해?</td><td>기부처 질문</td><td class="r">41</td></tr>
+            <tr><td>혹시 소액 기부하는덬들 있어?</td><td>기부처 질문</td><td class="r">37</td></tr>
+            <tr><td>소액기부라도 시작해보려는데 어디가 좋을지 알려줬으면 하는 후기</td><td>기부처 질문</td><td class="r">36</td></tr>
+            <tr><td>다들 어디에 기부하고 후원하고 있는지 궁금한 초기</td><td>기부처 질문</td><td class="r">27</td></tr>
+            <tr><td>소액기부 하는 덬들 어디어디에 하는지 궁금한 중기</td><td>기부처 질문</td><td class="r">29</td></tr>
+            <tr><td>기부금 횡령 사건 판결 기사</td><td>사건 기사 반응</td><td class="r">195</td></tr>
+            <tr><td>독립유공자 후손에게 천만원 기부했는데 이런 일이 처음이라고 하심</td><td>기부 미담 + 기부 링크</td><td class="r">326</td></tr>
+            <tr><td>여유는 없지만 기부는 하고 싶은 덬들 카카오 돈으로 같이 기부하자</td><td>기부 참여 제안</td><td class="r">22</td></tr>
+            <tr><td>인터넷에서 화제되면서 후원자 엄청 늘었다는 매일유업 우유안부</td><td>기업 캠페인 소개</td><td class="r">323</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="bul" style="margin-top:18px">
+        <li>사람들이 기부에 직접 닿기까지 <b>네 개의 구간에서 멈춤이 발생</b>하는 것으로 나타남.</li>
       </ul>
     </div>
 
@@ -236,9 +285,9 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li>기부처를 묻는 질문글 6건 분석</li>
-        <li>질문이 올라온 게시판 카테고리는 주식·직장인·알뜰소비·후기로 다양</li>
-        <li>질문자 <b>절반이 이미 기부 중</b>이며, 새로 시작하기보다 기부처를 늘리려고 묻는 경우가 많음</li>
+        <li>기부처를 묻는 질문글 6건 분석.</li>
+        <li>질문이 올라온 게시판 카테고리는 주식·직장인·알뜰소비·후기로 다양.</li>
+        <li>질문자 <b>절반이 이미 기부 중</b>으로 기부처를 늘리려고 묻는 경우가 많았음.</li>
       </ul>
     </div>
 
@@ -265,7 +314,7 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
             <table>
               <thead><tr><th>시점</th><th>게시판 카테고리</th><th>상태</th><th>질문 내용</th></tr></thead>
               <tbody>
-                <tr><td>2026.06</td><td>주식</td><td>정기 기부 중</td><td>주식으로 돈버니 다른 할만한 곳 없나</td></tr>
+                <tr><td>2026.06</td><td>주식</td><td>정기 기부 중</td><td>주식으로 돈 버니 다른 할만한 곳 없나 싶어</td></tr>
                 <tr><td>2026.02</td><td>알뜰소비</td><td>아직 안 함</td><td>클린한 곳 없을까</td></tr>
                 <tr><td>2026.06</td><td>직장인</td><td>월 3만원 기부 중</td><td>다른데도 있나해서</td></tr>
                 <tr><td>2024.02</td><td>후기</td><td>완전 신규</td><td>갑자기 문득 시작해야지</td></tr>
@@ -291,9 +340,9 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li>기부 단체 횡령 사건 기사를 올린 게시물의 반응을 분석함</li>
-        <li>기부를 그만두겠다는 반응이 가장 많을 것으로 예상했으나, 오히려 <b>믿을 만한 기부처를 탐색하려는 의지가 높게 나타남</b></li>
-        <li>기부를 끊겠다는 댓글 29건보다 다른 방법을 제시한 댓글이 57건으로 <b>두 배 많음</b></li>
+        <li>기부 단체 횡령 사건 기사를 올린 게시물의 댓글(총 195개) 반응을 분석함.</li>
+        <li>기부를 그만두겠다는 반응이 가장 많을 것으로 예상했으나, 오히려 <b>믿을 만한 기부처를 탐색하려는 의지가 높게 나타남.</b></li>
+        <li>기부 여부를 직접 언급한 81개의 댓글 중 <b>기부를 끊겠다는 댓글 29건보다 다른 방법을 제시한 댓글이 57건으로 두 배 많음.</b></li>
       </ul>
     </div>
 
@@ -304,7 +353,7 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
         <p class="src">커뮤니티 댓글 사례</p>
       </blockquote>
 
-      <h3>사람들이 기부를 끊는 대신 선택한 방법</h3>
+      <h3>사람들이 기부를 끊는 대신 선택한 대안</h3>
       <div class="chart">
         <div class="bar c2" data-tip="17건"><span class="bl">복권·로또</span><span class="bt"><i class="bf" style="--w:100%"></i></span><span class="bv">17</span></div>
         <div class="bar c1" data-tip="12건"><span class="bl">특정 단체 유지</span><span class="bt"><i class="bf" style="--w:70.6%"></i></span><span class="bv">12</span></div>
@@ -315,8 +364,8 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
       </div>
 
       <ul class="bul tight" style="margin-top:16px">
-        <li>1위가 복권으로, 복권 수익 일부가 사회복지 사업에 쓰인다는 설명이 나온 뒤 로또를 사겠다는 댓글이 이어짐</li>
-        <li>기부를 포기한 것이 아니라 단체를 거치지 않는 다른 방법을 찾은 것</li>
+        <li>1위가 복권으로, <b>"복권 수익 일부가 사회복지 사업에 쓰인다"</b>는 설명이 나온 뒤 로또를 사겠다는 댓글이 이어짐.</li>
+        <li>기부를 포기하는 것이 아닌, 단체를 거치지 않거나 기부금 유용 위험을 최소화할 수 있는 <b>다른 방법을 찾는 경향이 나타남.</b></li>
       </ul>
 
       <blockquote>
@@ -337,7 +386,7 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
       </div>
 
       <ul class="bul tight" style="margin-top:16px">
-        <li>사람들이 기부 단체를 불신하는 가장 큰 이유는 <b>기부금이 내가 의도한 곳이 아닌 다른 데 쓰인다는 인식</b> 때문임</li>
+        <li>사람들이 기부 단체를 불신하는 가장 큰 이유는 <b>기부금이 내가 의도한 곳이 아닌 다른 데 쓰인다는 인식</b> 때문임.</li>
       </ul>
 
       <blockquote>
@@ -347,21 +396,20 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
     </div>
 
     <div class="card reveal">
-      <h2 style="margin-top:0">그래서 무엇을 보고 고르냐면</h2>
+      <h2 style="margin-top:0">그래서 무엇을 보고 기부처를 고르냐면</h2>
       <div class="chart">
         <p class="cap">기부처를 고른 이유</p>
-        <div class="bar c2" data-tip="33건"><span class="bl">용처를 직접 정하고 싶음</span><span class="bt"><i class="bf" style="--w:100%"></i></span><span class="bv">33</span></div>
-        <div class="bar c1" data-tip="17건"><span class="bl">기부금 사용 경로가 보임</span><span class="bt"><i class="bf" style="--w:51.5%"></i></span><span class="bv">17</span></div>
-        <div class="bar c1" data-tip="16건"><span class="bl">아는 사람이 추천</span><span class="bt"><i class="bf" style="--w:48.5%"></i></span><span class="bv">16</span></div>
-        <div class="bar c1" data-tip="10건"><span class="bl">관심사와 맞음</span><span class="bt"><i class="bf" style="--w:30.3%"></i></span><span class="bv">10</span></div>
-        <div class="bar c1" data-tip="9건"><span class="bl">기관과 거리 가까워 직접 확인 가능</span><span class="bt"><i class="bf" style="--w:27.3%"></i></span><span class="bv">9</span></div>
-        <div class="bar c1" data-tip="4건"><span class="bl">세금 혜택</span><span class="bt"><i class="bf" style="--w:12.1%"></i></span><span class="bv">4</span></div>
+        <div class="bar c2" data-tip="33건"><span class="bl">용처를 직접 정해서 관련 기부처 발굴</span><span class="bt"><i class="bf" style="--w:100%"></i></span><span class="bv">33</span></div>
+        <div class="bar c1" data-tip="17건"><span class="bl">기부금 사용 경로가 보이는 곳</span><span class="bt"><i class="bf" style="--w:51.5%"></i></span><span class="bv">17</span></div>
+        <div class="bar c1" data-tip="16건"><span class="bl">지인이 추천한 곳</span><span class="bt"><i class="bf" style="--w:48.5%"></i></span><span class="bv">16</span></div>
+        <div class="bar c1" data-tip="10건"><span class="bl">관심사와 맞는 곳</span><span class="bt"><i class="bf" style="--w:30.3%"></i></span><span class="bv">10</span></div>
+        <div class="bar c1" data-tip="9건"><span class="bl">거리 가까워 기관 활동 확인이 직접 가능한 곳</span><span class="bt"><i class="bf" style="--w:27.3%"></i></span><span class="bv">9</span></div>
+        <div class="bar c1" data-tip="4건"><span class="bl">세금 혜택이 큰 곳</span><span class="bt"><i class="bf" style="--w:12.1%"></i></span><span class="bv">4</span></div>
       </div>
 
       <ul class="bul" style="margin-top:16px">
-        <li>사람들은 <b>"어디에 얼마를 어떤 방식으로 넣을지 내가 정하고 싶다"는 욕구가 높았음</b></li>
+        <li>사람들은 <b>"어디에 얼마를 어떤 방식으로 넣을지 내가 정하고, 실제 기부금 집행도 제대로 확인하고 싶다"</b>는 욕구가 높았음.</li>
       </ul>
-
     </div>
   </div>
 </section>
@@ -377,33 +425,95 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li><span class="deftag">전환</span>글을 읽은 사람이 실제로 기부까지 마친 것을 '전환'으로 정의. 댓글에 "기부하고 왔다"고 직접 밝힌 경우만 집계</li>
-        <li><span class="deftag">전환율</span>게시글 하나에 달린 댓글 중 기부를 마쳤다고 밝힌 댓글의 비율</li>
+        <li>댓글을 통해 개인의 행동 전환이 나타난 게시글 4건과, 비교를 위한 기부처 질문글 6건을 함께 분석함.</li>
+      </ul>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>게시글 제목</th><th>성격 유형</th></tr></thead>
+          <tbody>
+            <tr><td>여유는 없지만 기부는 하고 싶은 덬들 카카오 돈으로 같이 기부하자</td><td>댓글 달면 기업이 대신 기부하는 캠페인 소개</td></tr>
+            <tr><td>독립유공자 후손에게 천만원 기부했는데 이런 일이 처음이라고 하심</td><td>기부 미담 + 기부 링크</td></tr>
+            <tr><td>인터넷에서 화제되면서 후원자 엄청 늘었다는 매일유업 우유안부</td><td>일반 기업 캠페인 소개</td></tr>
+            <tr><td>기부금 횡령 사건 판결 기사</td><td>사건 기사 반응</td></tr>
+            <tr><td>기부처 질문글 6건</td><td>기부처 질문</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <ul class="bul">
+        <li><span class="deftag">전환</span>글을 읽은 사람이 실제로 기부까지 마친 것을 '전환'으로 정의. 댓글에 "기부하고 왔다"고 직접 밝힌 경우만 집계.</li>
+        <li><span class="deftag">전환율</span>게시글 하나에 달린 댓글 중 기부를 마쳤다고 밝힌 댓글의 비율.</li>
       </ul>
     </div>
 
     <div class="card reveal">
       <h2 style="margin-top:0">게시글에 따라 전환율이 크게 갈림</h2>
-      <div class="chart">
-        <p class="cap">게시글별 전환율 · 댓글 중 기부를 마쳤다고 밝힌 비율</p>
-        <div class="bar c2" data-tip="댓글 22건 중 10건"><span class="bl">댓글 달면 기업이 대신 기부하는 캠페인 소개</span><span class="bt"><i class="bf" style="--w:100%"></i></span><span class="bv">45.5%</span></div>
-        <div class="bar c1" data-tip="댓글 326건 중 70건"><span class="bl">미담 기사 + 기부 링크</span><span class="bt"><i class="bf" style="--w:47.3%"></i></span><span class="bv">21.5%</span></div>
-        <div class="bar c1" data-tip="댓글 323건 중 17건"><span class="bl">일반 기업 캠페인 소개</span><span class="bt"><i class="bf" style="--w:11.6%"></i></span><span class="bv">5.3%</span></div>
-        <div class="bar c1" data-tip="댓글 195건 중 9건"><span class="bl">횡령 사건 기사</span><span class="bt"><i class="bf" style="--w:10.1%"></i></span><span class="bv">4.6%</span></div>
-        <div class="bar c1" data-tip="댓글 206건 중 5건"><span class="bl">기부처 추천 요청</span><span class="bt"><i class="bf" style="--w:5.3%"></i></span><span class="bv">2.4%</span></div>
+      <div class="tw" style="margin-top:14px">
+        <table>
+          <thead><tr><th>게시글 제목</th><th>주요 내용</th><th>기부 전환율</th><th class="r">총 댓글 수 / 기부 전환 댓글 수</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>카카오 돈으로 같이 기부하자</td><td>댓글 달면 기업이 대신 기부하는 캠페인 소개</td>
+              <td><span class="mb hi"><span class="t"><i class="f" style="--w:100%"></i></span><span class="v">45.5%</span></span></td>
+              <td class="r">22 / 10</td>
+            </tr>
+            <tr>
+              <td>독립유공자 후손 천만원 기부</td><td>미담 기사 + 기부 링크</td>
+              <td><span class="mb"><span class="t"><i class="f" style="--w:47.3%"></i></span><span class="v">21.5%</span></span></td>
+              <td class="r">326 / 70</td>
+            </tr>
+            <tr>
+              <td>매일유업 우유안부</td><td>일반 기업 캠페인 소개</td>
+              <td><span class="mb"><span class="t"><i class="f" style="--w:11.6%"></i></span><span class="v">5.3%</span></span></td>
+              <td class="r">323 / 17</td>
+            </tr>
+            <tr>
+              <td>기부금 횡령 사건 판결 기사</td><td>사건 기사 반응</td>
+              <td><span class="mb"><span class="t"><i class="f" style="--w:10.1%"></i></span><span class="v">4.6%</span></span></td>
+              <td class="r">195 / 9</td>
+            </tr>
+            <tr>
+              <td>기부처 질문글 6건</td><td>기부처 추천 요청</td>
+              <td><span class="mb"><span class="t"><i class="f" style="--w:5.3%"></i></span><span class="v">2.4%</span></span></td>
+              <td class="r">206 / 5</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <ul class="bul" style="margin-top:16px">
-        <li>기부처 정보가 가장 많이 오간 게시글의 전환율이 <b>2.4퍼센트로 가장 낮음.</b> 댓글 206건 중 그 자리에서 기부한 사람은 5명뿐임</li>
-        <li>전환율이 높은 게시글은 정보량이 오히려 적었음. <b>차이를 만든 것은 정보의 양이 아니었던 것</b></li>
+      <ul class="bul" style="margin-top:18px">
+        <li><b>기부처 질문글 6건</b>이 기부처 정보가 가장 많이 오갔으나 기부 전환율이 2.4%로 가장 낮음. 댓글 206건 중 그 자리에서 기부한 사람은 5명뿐임.</li>
+        <li>전환율이 높았던 <b>「카카오 돈으로 같이 기부하자」</b>와 <b>「독립유공자 후손 천만원 기부」</b> 글은 다양한 기부처와 관련한 정보량이 오히려 적었음. 정보량이 무조건 대규모 행동 참여를 부르는 것은 아니었음.</li>
       </ul>
+
+      <details>
+        <summary>기부처 질문글 6건을 자세히 보기</summary>
+        <div class="dbody">
+          <div class="tw">
+            <table>
+              <thead><tr><th>게시글 제목</th><th class="r">총 댓글 수</th><th class="r">기부 전환 댓글 수</th></tr></thead>
+              <tbody>
+                <tr><td>ㅇㄷㄷ 기부나 후원 하는 덬들 어디에 해?</td><td class="r">41</td><td class="r">0</td></tr>
+                <tr><td>혹시 소액 기부하는덬들 있어?</td><td class="r">37</td><td class="r">1</td></tr>
+                <tr><td>ㅇㅈㅅ 너네 혹시 기부하고있어?</td><td class="r">36</td><td class="r">1</td></tr>
+                <tr><td>소액기부라도 시작해보려는데 어디가 좋을지 알려줬으면 하는 후기</td><td class="r">36</td><td class="r">3</td></tr>
+                <tr><td>소액기부 하는 덬들 어디어디에 하는지 궁금한 중기</td><td class="r">29</td><td class="r">0</td></tr>
+                <tr><td>다들 어디에 기부하고 후원하고 있는지 궁금한 초기</td><td class="r">27</td><td class="r">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </div>
 
     <div class="card reveal">
-      <h2 style="margin-top:0">기부한 사람들은 언제 움직였을까</h2>
+      <h2 style="margin-top:0">게시글을 보고 즉각적으로 기부에 참여한 사람들은 언제 움직였을까</h2>
       <ul class="bul tight">
-        <li>전환율 21.5퍼센트가 나온 게시글은 광복절 전날 밤 11시 54분에 올라온 미담 기사임</li>
-        <li>새벽 0시 2분, 한 사람이 댓글로 기부 페이지 주소를 공유함</li>
+        <li>전환율 21.5%가 나온 게시글은 광복절 전날 밤 11시 54분에 올라온 미담 기사(독립유공자 후손 천만원 기부)임.</li>
+        <li>새벽 0시 2분, 한 사람이 댓글로 기부 페이지 주소를 공유함.</li>
       </ul>
 
       <div class="chart">
@@ -442,8 +552,8 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
       </div>
 
       <ul class="bul" style="margin-top:16px">
-        <li>링크가 올라온 직후인 0시와 1시에 집중되어, <b>두 시간 만에 70건 중 37건이 완료됨</b></li>
-        <li>나머지 33건은 이후 열아홉 시간에 걸쳐 천천히 붙음</li>
+        <li>기부 참여는 링크가 올라온 직후인 0시와 1시에 집중되어, <b>두 시간 만에 해당 글의 댓글에서 일어난 기부 참여 70건 중 37건이 완료됨.</b></li>
+        <li>나머지 33건은 이후 열아홉 시간에 걸쳐 천천히 붙음.</li>
       </ul>
     </div>
   </div>
@@ -460,8 +570,20 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li>기부를 마쳤다고 밝힌 댓글 70건 중 <b>24건이 금액이 적어 미안하다는 말로 문장을 시작함.</b> 세 명 중 한 명꼴임</li>
+        <li>기부를 마쳤다고 밝힌 댓글 70건 중 24건이 <b>금액이 적어 미안하다는 말로 문장을 시작함.</b> 세 명 중 한 명꼴임.</li>
       </ul>
+
+      <div class="donut">
+        <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="기부 완료 댓글 70건 중 24건이 소액을 언급">
+          <circle class="ring" cx="66" cy="66" r="54"></circle>
+          <circle class="arc" cx="66" cy="66" r="54" style="--off:222.9"></circle>
+        </svg>
+        <div class="lg">
+          <span class="big">34.3%</span>
+          <span><i style="background:var(--s2)"></i>소액이라 미안하다고 밝힘 · 24건</span><br>
+          <span><i style="background:var(--line)"></i>금액 언급 없음 · 46건</span>
+        </div>
+      </div>
 
       <blockquote>
         <p>나도 만원기부함,,, 미안해요 거지라서,,,</p>
@@ -478,18 +600,18 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow"><span class="no">05</span><span class="desc">TARGET</span></div>
-      <h1>그래서 어떤 분들을<br>잠재 기부자로 정해야 할까요</h1>
+      <h1>기부 여정의 어디에 있는 사람을<br>최우선 타깃으로 삼아야 할까</h1>
       <div class="secline"></div>
     </div>
 
     <div class="card reveal">
       <ul class="bul">
-        <li>댓글에 나이나 소득 정보가 없어, 타깃을 나이가 아니라 <b>멈춘 위치</b>로 나눔</li>
+        <li>분석 대상인 온라인 커뮤니티는 익명 원칙으로 나이나 소득 정보가 없음. 따라서 타깃을 인구통계학적 정보가 아니라 <b>기부 여정을 멈춘 위치를 기준으로 분류.</b></li>
       </ul>
 
       <div class="tw">
         <table>
-          <thead><tr><th>어디서 멈췄나</th><th>지금 어떤 상태인가</th><th>무엇이 있으면 움직이나</th></tr></thead>
+          <thead><tr><th>어디에 있나</th><th>지금 어떤 상태인가</th><th>무엇이 있으면 움직이나</th></tr></thead>
           <tbody>
             <tr><td>기부처를 모름</td><td>하고 싶은데 어디에 할지 몰라 미룸</td><td>고를 수 있는 기부처 목록</td></tr>
             <tr><td>단체를 못 믿음</td><td>복권이나 물품 기부로 돌아섬</td><td>기부금의 경로 제공</td></tr>
@@ -503,35 +625,26 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
     <div class="card reveal">
       <h3 style="margin-top:0">1순위 · 정하고도 안 하는 사람</h3>
       <ul class="bul">
-        <li>기부할 마음도 있고 기부처 정보도 이미 갖고 있어, <b>마지막 한 걸음만 남은 상태</b>임</li>
-        <li>링크 하나면 움직이므로 가장 적은 노력으로 전환됨</li>
-        <li>이 리포트에서 확인된 <b>기부 실행 사례는 전부 이 집단에서 나옴</b></li>
+        <li>기부할 마음도 있고 기부처 정보도 이미 갖고 있어, <b>마지막 한 걸음만 남은 상태</b>임.</li>
+        <li>링크 하나면 움직이므로 가장 적은 노력으로 전환됨.</li>
       </ul>
+
+      <div class="flow">
+        <div class="fb"><div class="n">1,072</div><div class="l">분석한 전체 댓글</div></div>
+        <div class="ar">›</div>
+        <div class="fb"><div class="n">111</div><div class="l">기부를 마쳤다고<br>밝힌 댓글</div></div>
+        <div class="ar">›</div>
+        <div class="fb hi"><div class="n">80</div><div class="l">즉시 누를 수 있는 링크가<br>있던 게시글에서 발생 · 전체의 72%</div></div>
+      </div>
+      <p class="note" style="margin-top:10px">이 리포트에서 확인된 기부 실행 사례 대부분이 이 집단에서 나옴.</p>
 
       <h3>2순위 · 단체를 못 믿는 사람</h3>
       <ul class="bul">
-        <li>기부를 그만둔 것이 아니라 복권을 사거나 물품을 보내는 방식으로 계속하고 있음</li>
-        <li><b>마음은 살아 있고 단체만 못 믿는 상태</b>이므로, 돈이 어디로 가는지 보이게 만들면 되찾을 수 있음</li>
-        <li>다만 신뢰를 쌓는 데 시간이 걸려 1순위보다 비용이 큼</li>
+        <li>기부를 그만둔 것이 아니라 복권을 사거나 물품을 보내는 방식으로 계속하고 있음.</li>
+        <li><b>마음은 살아 있고 단체만 못 믿는 상태</b>이므로, 돈이 어디로 가는지 보이게 만들면 기부의 볼륨을 확장할 수 있음.</li>
+        <li>다만 신뢰를 쌓는 데 시간이 걸려 1순위보다 리소스 투입이 클 것으로 예상.</li>
       </ul>
 
-      <details>
-        <summary>이미 기부하고 있는 사람들은 어떻게 나뉘는가</summary>
-        <div class="dbody">
-          <div class="tw">
-            <table>
-              <thead><tr><th>유형</th><th>어디를 통해 기부하나</th><th class="r">언급</th><th>무엇을 보고 고르나</th></tr></thead>
-              <tbody>
-                <tr><td>가치 표현형</td><td>단체에 직접</td><td class="r">106</td><td>관심 있는 분야인지</td></tr>
-                <tr><td>생활 밀착형</td><td>기업 캠페인</td><td class="r">58</td><td>따로 신경 쓸 일이 없는지</td></tr>
-                <tr><td>경로 검증형</td><td>정부 사업</td><td class="r">43</td><td>돈이 어디로 가는지 보이는지</td></tr>
-                <tr><td>선택 통제형</td><td>기부 플랫폼</td><td class="r">24</td><td>내가 직접 고를 수 있는지</td></tr>
-                <tr><td>근접 확인형</td><td>동네 기관</td><td class="r">6</td><td>가까워서 직접 볼 수 있는지</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
     </div>
   </div>
 </section>
@@ -548,18 +661,18 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
     <div class="card reveal">
       <h2 style="margin-top:0">이 조사에서 확인한 것</h2>
       <ul class="bul">
-        <li><b>정보를 더 주는 것이 만능 해법은 아닐 수도 있음.</b> 기부처 정보가 가장 많이 오간 게시글의 전환율이 2.4퍼센트로 가장 낮았고, 지금 바로 누를 수 있는 링크가 있던 게시글은 21.5퍼센트와 45.5퍼센트였음</li>
-        <li><b>불신은 이탈이 아니라 이동을 낳음.</b> 단체를 못 믿게 된 사람들이 기부를 그만두지 않고 복권이나 물품으로 옮겨 갔으며, 되찾아올 수 있는 대상임</li>
-        <li><b>소액을 부끄러워하는 정서가 있음.</b> 이 오해를 풀어 주는 것만으로 참여가 늘 수 있음</li>
+        <li><b>정보를 더 주는 것이 만능 해법은 아닐 수도 있음.</b> 기부처 정보가 가장 많이 오간 게시글의 기부 전환율이 2.4%(기부처 질문글 6건)로 가장 낮았고, 지금 바로 누를 수 있는 링크가 있던 게시글의 전환율은 21.5%(독립유공자 후손 천만원 기부)와 45.5%(카카오 돈으로 같이 기부하자)였음.</li>
+        <li>이미 기부를 하고 있는 경우라면, 기부 단체를 향한 불신 때문에 기부에서 완전히 이탈하기보단 <b>기부처를 옮기거나 기부 방식을 달리 하는 '이동 현상'의 경향이 높았음.</b></li>
+        <li><b>소액 기부를 부끄러워하는 정서가 있음.</b> 이 오해를 풀어 주는 것만으로 기부 참여가 늘 수 있을 것으로 보임.</li>
       </ul>
     </div>
 
     <div class="card reveal">
       <h2 style="margin-top:0">다음 단계 제안</h2>
       <ul class="bul">
-        <li>이번 조사는 게시글 12건, 댓글 2,211건을 다룬 작은 규모임</li>
-        <li>그럼에도 사람들이 <b>어디에서 기부 여정을 중단하는지 어렴풋이나마 가늠해볼 수 있음</b></li>
-        <li>조사 대상을 여러 커뮤니티와 SNS로 넓히고 분석 모델을 훨씬 고도화하면 <b>어떤 사람이 어디서 멈추는지를 더 정밀하게 나눌 수 있어, 모금 타깃 설정에 도움이 될 수 있을 것으로 판단</b></li>
+        <li>이번 조사는 게시글 10건, 댓글 1,072건을 다룬 초소형 규모로 이뤄짐.</li>
+        <li>그럼에도 사람들이 <b>어디에서 기부 여정을 중단하는지 어렴풋이나마 가늠해볼 수 있음.</b></li>
+        <li>조사 대상을 여러 커뮤니티와 SNS로 넓히고 분석 모델을 훨씬 고도화하면 <b>어떤 사람이 어디서 멈추는지, 기부 파이프라인을 더 정밀하게 관찰할 수 있어, 모금 타깃 설정에 도움이 될 수 있을 것으로 판단.</b></li>
       </ul>
     </div>
   </div>
@@ -576,7 +689,7 @@ footer{padding:34px 0 70px;border-top:1px solid var(--line)}
 
     <div class="card reveal">
       <ul class="bul">
-        <li><b>하나의 작은 표본에서 관찰된 경향으로 전체 여론을 대표하지 않음</b></li>
+        <li><b>하나의 작은 표본에서 관찰된 경향으로 전체 여론을 대표하지 않음.</b></li>
       </ul>
     </div>
   </div>
